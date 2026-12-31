@@ -2,7 +2,7 @@
 
 This isolated experiment supersedes the earlier 20-name basket for this target.
 Only one equity proxy, [XLG](https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-top-50-etf.html).
-No BRAIN TOPSP500 substitution. No broker integration or live trading.
+No BRAIN TOPSP500 substitution. Separate demo read check only. No live trading.
 Run from top50 with Python 3.11+ using python model.py and python -m unittest.
 
 ## Two mandates
@@ -30,17 +30,9 @@ series, FX, tracking of lots or intra-year protection. At zero actual reserve re
 total equity loss, wealth falls to 9,615.39. For GBP use verified net GBP maturity proceeds
 and GBP equity returns. The research example exceeds the separate £100 paper cap.
 
-## Proposed network boundary
+## Paper boundary
 
-Offline agent -> isolated signer -> loopback mTLS nginx + blocking ModSecurity/OWASP CRS
--> private Unix socket adapter -> independent policy and human approval -> SQLite proposal log.
-No execution route. Only the offline model and local boundary function have been run.
-The nginx template is untested and inactive. No socket adapter is installed. Never expose the origin.
-Before deployment verify CRS blocking and JSON parsing, reject duplicate headers, validate
-certificate identity, decode one signature, enforce an independent trusted annual policy,
-isolate approval from the agent, bind the displayed plan to approval, protect the database
-against rollback, export immutable audit logs and test missing dependencies and concurrent replay.
-Deny egress and broker credentials. VGate may run in shadow after validation.
+See the [runtime report](RUNTIME.md) for 14 HTTPS checks, transport limitations and broker status.
 The local ledger allows one approved proposal per UTC year and caps each at £100
 when denominated in pence. No sales, cash transfers or automatic retries. It does not
 enforce 365-day holding across year boundaries. Do not convert proposals into orders.
