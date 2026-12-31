@@ -48,9 +48,9 @@ class Tests(unittest.TestCase):
     def test_sim(self):
         session=Mock()
         meta={'actions':{'POST':{'settings':{'children':{'universe':{'choices':[
-            dict(value='SP500',display_name='S&P 500')]}}}}}}
+            dict(value='TOPSP500',display_name='S&P 500')]}}}}}}
         def response(obj,headers={}):
             return Mock(status_code=200,headers=headers,json=lambda:obj)
         session.request.side_effect=[response(meta),response({},dict(Location='/simulations/a')),
                                      response(dict(alpha='a')),response({'is':{'ok':True}})]
-        self.assertTrue(simulate(session,'SP500')['ok'])
+        self.assertTrue(simulate(session,'TOPSP500')['ok'])
