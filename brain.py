@@ -9,7 +9,7 @@ BASE = 'https://api.worldquantbrain.com'
 
 
 def simulate(session, universe):
-    if universe not in ('SP500','SPX500','S&P500'):
+    if universe != 'TOPSP500':
         raise ValueError('Exact S&P 500 universe required')
     def call(method, path, **kw):
         url = urljoin(BASE, path)
@@ -23,8 +23,8 @@ def simulate(session, universe):
     choices = meta['actions']['POST']['settings']['children']['universe']['choices']
     if isinstance(choices,dict):
         choices = choices['instrumentType']['EQUITY']['region']['USA']
-    if not any(isinstance(x,dict) and x.get('value') == universe and
-               'S&P 500' in x.get('display_name','').upper() for x in choices):
+    if not any((x.get('value') if isinstance(x,dict) else x) == universe
+               for x in choices):
         raise ValueError('No verified S&P 500 choice. Stop.')
     settings = dict(instrumentType='EQUITY',region='USA',universe=universe,delay=1,
                     decay=0,neutralization='MARKET',truncation=0.08,pasteurization='ON',
