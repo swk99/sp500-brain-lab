@@ -1,5 +1,9 @@
 # S&P 500 research lab
 
+## [Power BI report](powerbi/Top50)
+
+[Download the project ZIP](powerbi/Top50_PowerBI.zip), extract it, open Top50.pbip in Power BI Desktop and select **Home → Refresh**. Embedded snapshot of 14 lab requests and six annual investment scenarios. The reserve yield is hypothetical. Desktop rendering is unverified.
+
 Local USD long-only pilot. Python 3.11+. No live or demo broker access.
 Run in a fresh directory from the repository root.
 

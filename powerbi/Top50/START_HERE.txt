@@ -1,0 +1,43 @@
+TOP 50  /  POWER BI DESKTOP PROJECT
+Extract the complete ZIP to a short, writable Windows folder.
+Open Top50.pbip in current Power BI Desktop. Keep both sibling folders together.
+Choose Home > Refresh to populate the model from embedded Power Query tables.
+No online data connection, broker login or credentials are required.
+Save a local copy as PBIX in Desktop if desired.
+
+DRAFT  /  Project and report JSON validated against Microsoft schemas.
+Power BI Desktop loading, M/DAX execution and visual layout have not been tested.
+Click a chart category to explore matching rows. Click again to clear the selection.
+Headlines and commentary describe the full snapshot, even when filtered.
+
+SECURITY  /  31 December 2026
+The source is the disposable run_lab.py HTTPS transcript included below.
+Forwarded means the adapter invocation counter increased. Rejected means the
+response was not 201. The unit tests are separate from the 14 HTTP cases.
+No real approvals or authenticated broker session. No live execution.
+https://github.com/swk99/sp500-brain-lab/tree/main/top50
+
+PORTFOLIO  /  2020 to 2025
+Historical XLG annual USD total returns from https://totalrealreturns.com/n/XLG
+Mixed, fixed and reserve-only results are hypothetical outputs of top50/model.py.
+Agent advantage is the mean annual return difference versus using the entire
+permitted risk budget. The model uses only preceding years for each decision.
+No inference about future performance or loss protection is warranted.
+Refresh reloads this snapshot. It does not rerun tests or pull market prices.
+
+Lab transport: loopback TCP instead of Unix socket
+missing certificate 400 adapter calls 0
+untrusted certificate 400 adapter calls 0
+missing signature 403 adapter calls 0
+invalid JSON 403 adapter calls 0
+CRS header policy 403 adapter calls 0
+approval refused 403 adapter calls 1
+halted 403 adapter calls 2
+oversize 413 adapter calls 2
+invalid MAC 403 adapter calls 3
+VGate block 403 adapter calls 4
+VGate hold 403 adapter calls 5
+paper commit 201 adapter calls 6
+duplicate 409 adapter calls 7
+rate limit 503 adapter calls 7
+Verified one paper row and ['ALLOW', 'BLOCK', 'HOLD', 'ALLOW']

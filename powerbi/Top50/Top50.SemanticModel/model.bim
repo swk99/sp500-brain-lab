@@ -1,0 +1,183 @@
+{
+  "name": "Top50",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Requests",
+        "columns": [
+          {
+            "name": "Case",
+            "dataType": "string",
+            "sourceColumn": "Case",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Control",
+            "dataType": "string",
+            "sourceColumn": "Control",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Scenario",
+            "dataType": "string",
+            "sourceColumn": "Scenario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HTTP",
+            "dataType": "string",
+            "sourceColumn": "HTTP",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Forwarded",
+            "dataType": "string",
+            "sourceColumn": "Forwarded",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Outcome",
+            "dataType": "string",
+            "sourceColumn": "Outcome",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Requests",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [#\"Case\" = text, #\"Control\" = text, #\"Scenario\" = text, #\"HTTP\" = text, #\"Forwarded\" = text, #\"Outcome\" = text], {{\"01\",\"Client TLS\",\"Missing certificate\",\"400\",\"No\",\"Rejected\"},",
+                "{\"02\",\"Client TLS\",\"Untrusted certificate\",\"400\",\"No\",\"Rejected\"},",
+                "{\"03\",\"ModSecurity\",\"Missing signature\",\"403\",\"No\",\"Rejected\"},",
+                "{\"04\",\"ModSecurity\",\"Invalid json\",\"403\",\"No\",\"Rejected\"},",
+                "{\"05\",\"ModSecurity\",\"Crs header policy\",\"403\",\"No\",\"Rejected\"},",
+                "{\"06\",\"Approval\",\"Approval refused\",\"403\",\"Yes\",\"Rejected\"},",
+                "{\"07\",\"Policy\",\"Halted\",\"403\",\"Yes\",\"Rejected\"},",
+                "{\"08\",\"Nginx\",\"Oversize\",\"413\",\"No\",\"Rejected\"},",
+                "{\"09\",\"Signature\",\"Invalid mac\",\"403\",\"Yes\",\"Rejected\"},",
+                "{\"10\",\"VGate\",\"Vgate block\",\"403\",\"Yes\",\"Rejected\"},",
+                "{\"11\",\"VGate\",\"Vgate hold\",\"403\",\"Yes\",\"Rejected\"},",
+                "{\"12\",\"Ledger\",\"Paper commit\",\"201\",\"Yes\",\"Recorded\"},",
+                "{\"13\",\"Ledger\",\"Duplicate\",\"409\",\"Yes\",\"Rejected\"},",
+                "{\"14\",\"Nginx\",\"Rate limit\",\"503\",\"No\",\"Rejected\"}})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Requests tested",
+            "expression": "COUNTROWS(Requests)",
+            "formatString": "0"
+          },
+          {
+            "name": "Stopped at edge",
+            "expression": "CALCULATE(COUNTROWS(Requests),Requests[Forwarded]=\"No\")+0",
+            "formatString": "0"
+          },
+          {
+            "name": "Adapter denials",
+            "expression": "CALCULATE(COUNTROWS(Requests),Requests[Forwarded]=\"Yes\",Requests[Outcome]=\"Rejected\")+0",
+            "formatString": "0"
+          },
+          {
+            "name": "Paper entries",
+            "expression": "CALCULATE(COUNTROWS(Requests),Requests[Outcome]=\"Recorded\")+0",
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Annual",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "string",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Equity",
+            "dataType": "double",
+            "sourceColumn": "Equity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mixed",
+            "dataType": "double",
+            "sourceColumn": "Mixed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fixed",
+            "dataType": "double",
+            "sourceColumn": "Fixed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Reserve",
+            "dataType": "double",
+            "sourceColumn": "Reserve",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Annual",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [#\"Year\" = text, #\"Equity\" = number, #\"Mixed\" = number, #\"Fixed\" = number, #\"Reserve\" = number], {{\"2020\",0.2415,0.04650699999999999,0.04650699999999999,0.03896},",
+                "{\"2021\",0.3077,0.048986999999999996,0.048986999999999996,0.03896},",
+                "{\"2022\",-0.2429,0.028361,0.028361,0.03896},",
+                "{\"2023\",0.38159999999999994,0.051756,0.051756,0.03896},",
+                "{\"2024\",0.33490000000000003,0.050006,0.050006,0.03896},",
+                "{\"2025\",0.19510000000000002,0.044768999999999996,0.044768999999999996,0.03896}})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "XLG",
+            "expression": "AVERAGE(Annual[Equity])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "With reserve",
+            "expression": "AVERAGE(Annual[Mixed])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Reserve only",
+            "expression": "AVERAGE(Annual[Reserve])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Worst XLG",
+            "expression": "MIN(Annual[Equity])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Worst mixed",
+            "expression": "MIN(Annual[Mixed])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Agent advantage",
+            "expression": "AVERAGEX(Annual,Annual[Mixed]-Annual[Fixed])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ]
+      }
+    ]
+  }
+}
